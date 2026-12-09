@@ -41,6 +41,24 @@
     el.textContent = new Date().getFullYear();
   });
 
+  // Short muted gameplay loops cut from the trailer: they play only while on screen, and never under reduced motion,
+  // where the poster frame stays.
+  var loops = document.querySelectorAll("video[data-loop]");
+  if (!reduce && loops.length && "IntersectionObserver" in window) {
+    var lo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var v = entry.target;
+        if (entry.isIntersecting) {
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        } else {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.25 });
+    loops.forEach(function (v) { lo.observe(v); });
+  }
+
   var reveals = document.querySelectorAll("[data-reveal], .end, .ladder");
   if (!reduce && "IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -58,9 +76,12 @@
   var garage = document.querySelector("[data-garage]");
   var balanceEl = document.querySelector("[data-balance]");
   if (garage && balanceEl) {
-    var CAP = 20;
-    var BASE = 1250;
-    var GROWTH = 1.28;
+    // The Rescue RIB as of 1.2.0: ten levels a lane, upgradeCostBase 2050, the COARSE grain's 1.48 growth and a flat
+    // 2 × base on every level (UpgradeTable.CostOfNextLevel, BoatDefinition.UpgradeFlat).
+    var CAP = 10;
+    var BASE = 2050;
+    var GROWTH = 1.48;
+    var FLAT = 2 * BASE;
     var balance = 75000;
     var pct = function (fraction) {
       var x = +(fraction * 100).toFixed(6);
@@ -86,7 +107,7 @@
       return Math.round(n / 1000) + "k";
     };
     var cost = function (level) {
-      var raw = Math.round(BASE * Math.pow(GROWTH, level));
+      var raw = Math.round(BASE * Math.pow(GROWTH, level) + FLAT);
       return raw < 10000 ? raw : Math.round(raw / 100) * 100;
     };
 

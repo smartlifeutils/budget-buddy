@@ -4,22 +4,59 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://smartlifeutils.github.io/waverider/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/brand/splash-1792.webp</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/crest-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/flip-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/jetski-backflip-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/nile-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/capsize-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/dinghy-capsize-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/jump-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/crash-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/upgrade-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/boats-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/upgrades-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/missions-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/offline-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/seas-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/physics-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/style-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/anywhere-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/jetski-backflip-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/dinghy-capsize-1600.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://smartlifeutils.github.io/waverider/assets/video/trailer-poster.jpg</video:thumbnail_loc>
+      <video:title>Wave Rider: Boat Stunt Racing trailer</video:title>
+      <video:description>Jump huge waves, flip your boat and send the skipper flying: 29 seconds of real Wave Rider gameplay.</video:description>
+      <video:content_loc>https://smartlifeutils.github.io/waverider/assets/video/trailer.mp4</video:content_loc>
+      <video:player_loc>https://www.youtube.com/embed/CUe1tymaIxg</video:player_loc>
+      <video:duration>29</video:duration>
+      <video:publication_date>2026-11-27T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://smartlifeutils.github.io/waverider/assets/video/loop-wipeout.jpg</video:thumbnail_loc>
+      <video:title>Wave Rider: ragdoll wipeout</video:title>
+      <video:description>A Jet Ski noses into a wave and the skipper is thrown clear. A silent loop from the trailer.</video:description>
+      <video:content_loc>https://smartlifeutils.github.io/waverider/assets/video/loop-wipeout.mp4</video:content_loc>
+      <video:duration>4</video:duration>
+      <video:publication_date>2026-12-09T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://smartlifeutils.github.io/waverider/assets/video/loop-style.jpg</video:thumbnail_loc>
+      <video:title>Wave Rider: Style swap</video:title>
+      <video:description>The skipper rides the same wave in a new look on every beat. A silent loop from the trailer.</video:description>
+      <video:content_loc>https://smartlifeutils.github.io/waverider/assets/video/loop-style.mp4</video:content_loc>
+      <video:duration>4</video:duration>
+      <video:publication_date>2026-12-09T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://smartlifeutils.github.io/waverider/assets/video/loop-crash.jpg</video:thumbnail_loc>
+      <video:title>Wave Rider: double flip and crash</video:title>
+      <video:description>A double flip over the big one, then the crash. A silent loop from the trailer.</video:description>
+      <video:content_loc>https://smartlifeutils.github.io/waverider/assets/video/loop-crash.mp4</video:content_loc>
+      <video:duration>4</video:duration>
+      <video:publication_date>2026-12-09T00:00:00+00:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
   <url>
     <loc>https://smartlifeutils.github.io/waverider/boats.html</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/wdXG1DXGzx8/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>Wave Rider: All Boats Showcase | Dinghy, Speedboat, Jet Ski &amp; Rescue RIB</video:title>
@@ -32,16 +69,17 @@
   </url>
   <url>
     <loc>https://smartlifeutils.github.io/waverider/seas.html</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/worlds/calm-lake.webp</image:loc></image:image>
     <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/worlds/nile.webp</image:loc></image:image>
     <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/worlds/loch-ness.webp</image:loc></image:image>
     <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/worlds/pacific.webp</image:loc></image:image>
     <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/worlds/caribbean.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/worlds/bayou.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://smartlifeutils.github.io/waverider/garage.html</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/VM2BMeSJLkg/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>Wave Rider - Garage &amp; Boat Customization | Upgrade Your Boat</video:title>
@@ -66,19 +104,19 @@
   </url>
   <url>
     <loc>https://smartlifeutils.github.io/waverider/press.html</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/brand/logo.webp</image:loc></image:image>
     <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/brand/og-image.jpg</image:loc></image:image>
     <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/video/trailer-poster.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/crest-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/flip-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/jetski-backflip-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/nile-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/capsize-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/dinghy-capsize-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/jump-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/crash-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/upgrade-1600.webp</image:loc></image:image>
     <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/boats-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/upgrades-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/missions-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/offline-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/seas-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/physics-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/style-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/anywhere-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/jetski-backflip-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/shots/dinghy-capsize-1600.webp</image:loc></image:image>
   </url>
 </urlset>

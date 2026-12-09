@@ -12,7 +12,7 @@ assets or design docs.
 
 | File | URL | Purpose |
 |---|---|---|
-| `index.html` | `/waverider/` | Home: the boot splash, the trailer, a playable live sea, the screenshot gallery, tricks, a short boat line-up (the full story is on `boats.html`), the seas board, the garage, daily goals and the streak, download |
+| `index.html` | `/waverider/` | Home: the boot splash, the trailer, a playable live sea, the screenshot gallery, tricks, a short boat line-up (the full story is on `boats.html`), the seas board, the garage, the Style shop, daily goals and the four-week streak, download |
 | `play.html` | `/waverider/play` | **The link to share**: a phone goes straight to its store (Android to Play, iPhone and iPad to the App Store); desktops, Fire tablets and anything unknown see a download card. `?platform=ios\|android\|none` forces a branch for testing. `?s=tiktok` (or `insta`, `youtube`, `reddit`) tags the store link: App Store `pt=128500296&ct=<s>&mt=8`, Play `referrer=utm_source=<s>&utm_medium=social`. Without `s` the links stay plain |
 | `boats.html` | `/waverider/boats.html` | Every boat in depth, built around the All Boats Showcase YouTube video: role, where it does best, stock vs upgraded meters |
 | `seas.html` | `/waverider/seas.html` | Every sea in depth (water, hazards, view, locals, unlock) and the boat × sea fit table, from the game's `06_WORLD_CATALOG.md` and `07_BOAT_WORLD_MATRIX.md` (launch seas only). Room for a seas video when one exists |
@@ -26,6 +26,11 @@ assets or design docs.
 Store submission URLs are the ones in the game repo's `Docs/Release/01_IDENTITY.md`:
 `https://smartlifeutils.github.io/waverider/privacy.html`, `…/terms.html`, and the support page.
 `app-ads.txt` lives at the repo root, shared by every SmartLife app.
+
+`live/sale.json` is read by the game itself (`SaleService`): it lists the coin-pack sales by `id`,
+`theme` (`holiday` or anything else for a plain SALE), `start`/`end` in UTC and `percent`. The
+game shows a sale only while the store price really is lower, so change the App Store and Play
+prices for the same dates. `{"sales": []}` ends every sale; keep the file, never delete it.
 
 ## Local preview
 
@@ -53,9 +58,8 @@ Then open <http://localhost:8000>. The only absolute URLs are the `canonical`, `
   smart app banner for the App Store listing (it shows nothing while the listing isn't live).
   Not on `play.html` or `404.html`.
 - Share images: `og:image` is a JPEG or the YouTube thumbnail on every page, because Facebook,
-  LinkedIn and iMessage handle JPEG best. Seas uses `assets/img/shots/nile-1600.jpg`, made from the
-  WebP with `sips -s format jpeg -s formatOptions 82 nile-1600.webp --out nile-1600.jpg`
-  (`build-assets.py` doesn't write it, so redo it when the shot changes). Every page also sets
+  LinkedIn and iMessage handle JPEG best. Seas uses `assets/img/shots/seas-1600.jpg` (EXPLORE WILD WATERS),
+  a JPEG copy of the store shot (`build-assets.py` doesn't write it, so redo it when the shot changes). Every page also sets
   `og:image:alt`, `og:site_name`, `og:locale` and `twitter:card`.
 - The first section's pictures load eagerly; everything below it has `loading="lazy"`.
 - `play.html` and `404.html` are `noindex` on purpose.
@@ -80,8 +84,12 @@ be announced rather than walked back:
 
 | | Shown |
 |---|---|
-| Boats | Motor Dinghy (free), Speedboat, Jet Ski, Rescue RIB |
-| Seas | Calm Lake, Nile, Loch Ness, Pacific, Caribbean |
+| Boats | Motor Dinghy (free), Speedboat, Jet Ski, Rescue RIB, Airboat (1.2.0) |
+| Seas | Calm Lake, Nile, Loch Ness, Pacific, Caribbean, Bayou (1.2.0) |
+
+No hippo, Nessie or gator on the site (the owner's rule for promo, 2026-12-08): their actor art stays in
+`assets/img/actors/` but no page shows it. The live sea's picker still offers only the 1.0 boats and seas;
+adding the Airboat and Bayou there needs their `BOATS` / `SEAS` rows in `sea.js` (see below).
 
 Counts are never printed ("4 boats" reads small next to the genre). Each list ends on a locked
 **?** card, the same reveal-a-window trick the game's own world carousel uses. If the Caribbean
@@ -106,8 +114,8 @@ and re-place the remaining tiles in the `.tile--*` grid rules in `style.css` so 
 | Stat pips (1–10): `--v` stock, `--m` fully upgraded | The game's garage meters (`Docs/Design/05_UPGRADES.md` *The garage meters*). Copy them from the log of the EditMode test `BoatStatsTests.MeterTable` — never re-derive them here |
 | Sea signatures, stars, actors and their lines | `Docs/Design/06_WORLD_CATALOG.md`, `mutatorLabel` / `mutatorHint` on each world |
 | Trick names and payouts | `Docs/Design/01_CORE_LOOP_AND_CONTROLS.md` *Scoring* (only the fixed numbers: +50/s air, +200 flip, +300 the big one) |
-| Garage demo | The Rescue RIB: PlaningWork family totals from `05_UPGRADES.md`, base 1,250, cost = base × 1.28ⁿ, rounded per `UpgradeTable.RoundCost` |
-| Missions, streak, ranks | `09_META_AND_ECONOMY.md`, `BadgeBook.RankTitles` |
+| Garage demo | The Rescue RIB as of 1.2.0: ten levels a lane, PlaningWork totals from `05_UPGRADES.md`, cost = 2,050 × 1.48ⁿ + 4,100, rounded per `UpgradeTable.RoundCost`; starts at the UPGRADE YOUR BOAT store shot's levels |
+| Missions, streak, ranks | `09_META_AND_ECONOMY.md`, `DailyLoginService.Rewards` (the week-one ladder), `BadgeBook.RankTitles` |
 
 Coin prices for boats and seas are deliberately left off: they are balance numbers that move
 with every tuning pass, and six-figure prices next to coin packs read as grind to someone who
@@ -117,7 +125,7 @@ Re-check these against the game before each release; the game wins any disagreem
 
 ## Art: `tools/build-assets.py`
 
-Every file under `assets/img/` (except `badges/` and `shots/nile-1600.jpg`, see *Search*) and
+Every file under `assets/img/` (except `badges/`, `shots/seas-1600.jpg` and the 2026-12-08 one-off exports, see *Screenshots*) and
 `assets/fonts/` is generated from the Unity repo. Re-run it whenever the game's art changes:
 
 ```bash
@@ -154,50 +162,37 @@ no animation frames).
 
 ## Screenshots and trailer
 
-**Screenshots** are real captures from the game, 1920×1080, from two folders in the Unity repo:
-the store set at `WaveRider/Build/listing/google-play/screenshots_1920x1080/` (framed, with the store captions burned in;
-see `Tools/store-shots/`) and the plain captures at `WaveRider/Build/screenshots/website/`.
-`tools/build-assets.py` exports the ones listed in its `SCREENSHOTS` table to `assets/img/shots/`
-(1600 and 480 wide WebP). They appear in two places:
+**Screenshots** (2026-12-08): the v2 store set approved on 7 Dec, from the game repo's
+`fastlane/metadata/android/en-US/images/phoneScreenshots/01–08.png` (1920×1080, captions in the frame), exported
+as 1600 and 480 wide WebP to `assets/img/shots/`: `jump` (JUMP HUGE WAVES), `crash` (FLIP. FLY. CRASH.),
+`upgrade` (UPGRADE YOUR BOAT), `boats` (UNLOCK NEW BOATS), `seas` (EXPLORE WILD WATERS, plus `seas-1600.jpg` for
+og:image), `physics` (REAL WATER PHYSICS), `style` (CUSTOMIZE YOUR SKIPPER), `anywhere` (PLAY ANYWHERE). They fill
+the `#screenshots` gallery and the press kit; URLs carry `?v=20261208`. The two `#tricks` shots
+(`jetski-backflip`, `dinghy-capsize`) are the older plain captures and stay. `build-assets.py`'s `SCREENSHOTS`
+table still names the old set; the 2026-12-08 export was a one-off Pillow script with the same `fit_width` and
+qualities, as were `boats/airboat.webp` and the six world cards (re-exported because 1.2.0 redrew them). Update
+the script before its next full run. Captures must show released content only.
 
-| Where | Shot |
-|---|---|
-| `#screenshots`, the gallery after the live sea | The store set: JUMP HUGE WAVES, FLIP IT. LAND IT., FROM THE NILE TO THE PACIFIC, MEET THE LOCALS, FROM DINGHY TO RESCUE RIB, UPGRADE ENGINE, HULL AND MORE, DAILY MISSIONS AND BADGES, PLAY OFFLINE, NO ACCOUNT. REAL WATER PHYSICS is left out: the frame is dimmed and the tricks section already shows a capsize |
-| `#tricks`, beside the trick list | The Speedboat tipped past vertical mid-flip over the Pacific, ORBIT +200 (`09_speedboat_pacific_flip_hud.png`, 2026-10-19), and under it the Motor Dinghy capsized on the Pacific, sinking under the wave (`10_dinghy_pacific_sinking_hud.png`, 2026-10-19) |
+**Gameplay loops** (2026-12-09): `assets/video/loop-wipeout`, `loop-style` and `loop-crash` (`.mp4` + poster
+`.jpg`) are silent 4 s cuts of Trailer V2 (3.6 s, 10.6 s and 23.0 s in), 960×444 at 30 fps, CRF 27, 250–470 KB
+each. `#tricks` plays the wipeout, `#style` the Style swap; the press kit offers all three for download, and the
+sitemap lists them. `main.js` plays a `video[data-loop]` only while it is on screen and never under reduced motion
+(the poster stays). Cut new ones only from approved, released footage with no hippo, Nessie or gator:
 
-MEET THE LOCALS is not in the store set. It is the plain Caribbean capture
-(`06_speedboat_caribbean_manta.png`) run through the store caption tool, saved next to it as
-`06_speedboat_caribbean_manta_caption.png`:
-
-```bash
-mkdir -p /tmp/cap/raw/play && cp WaveRider/Build/screenshots/website/06_speedboat_caribbean_manta.png /tmp/cap/raw/play/caribbean.png
-echo '[{"name":"caribbean","caption":"MEET THE LOCALS"}]' > /tmp/cap/captions.json
-swiftc -O Tools/store-shots/caption.swift -o /tmp/cap/caption
-/tmp/cap/caption /tmp/cap/raw /tmp/cap/out /tmp/cap/captions.json WaveRider/Assets/_Game/Art/UI/Fonts/LilitaOne-Regular.ttf
-cp /tmp/cap/out/play/01-caribbean.png WaveRider/Build/screenshots/website/06_speedboat_caribbean_manta_caption.png
-```
-
-(run from the Unity repo root). `press.html` lists all ten, linked to their 1600 files. The gallery is one big shot with all eight thumbnails beside it (two
-columns on desktop, a row of four on phones); change `.viewer__thumbs` in `style.css` if the count
-changes. Clicking a thumbnail swaps the big shot, and clicking the big shot opens it full screen.
-
-The store frames (all but the two `#tricks` shots) were re-exported on 2026-11-08 from the game repo's
-`fastlane/metadata/android/en-US/images/phoneScreenshots/` (01 crest, 02 flip, 03 garage, 05 Nile, 06 tune, 07 missions, 08 calm; the new
-big-caption composer with the pedals shown) as 1600/480 WebP, `nile-1600.jpg` included.  The Caribbean slot became `capsize` (04, REAL WATER PHYSICS); thumbnail URLs carry `?v=20261108` to beat cached copies.
-
-To change them: recapture, update `SCREENSHOTS` and the matching thumbnails
-(`.viewer__thumb`, whose `data-cap` is the caption under the picture) in `index.html`, and re-run the script.
-Captures must show launch content only.
+    ffmpeg -ss 10.6 -t 3.6 -i V00v2_trailer_1920x886_60fps.mp4 -an -vf "scale=960:-2,fps=30" -c:v libx264 -preset slow \
+      -crf 27 -profile:v high -pix_fmt yuv420p -movflags +faststart loop-style.mp4
 
 **Trailer**: `#trailer` is the first thing under the hero ("This is the game."), ahead of the
 live sea ("Now you try") and the gallery ("The real sea is bigger"), because most visitors
-decide on the first screen. The hero's TRAILER pill scrolls to it and starts it. `assets/video/trailer.mp4` is the game repo's
-`WaveRider/Build/listing/youtube/promo-trailer_1920x1080_60fps.mp4` re-encoded for the web (1080p60, about 14 MB):
+decide on the first screen. The hero's TRAILER pill scrolls to it and starts it. `assets/video/trailer.mp4` is Trailer V2 (2026-11-27, 28.5 s,
+YouTube https://youtu.be/CUe1tymaIxg), the game repo's
+`Docs/Branding/Listing/youtube/V00v2_trailer/V00v2_trailer_1920x886_60fps.mp4` re-encoded for the web (1920×886 at
+60 fps, about 16 MB; `.trailer video` has `aspect-ratio: 1920 / 886`):
 
-    ffmpeg -i promo-trailer_1920x1080_60fps.mp4 -c:v libx264 -preset slow -crf 23 -maxrate 7M -bufsize 14M \
+    ffmpeg -i V00v2_trailer_1920x886_60fps.mp4 -c:v libx264 -preset slow -crf 23 -maxrate 7M -bufsize 14M \
       -profile:v high -level 4.2 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart trailer.mp4
 
-`trailer-poster.jpg` is the frame at 2.3 s (the Speedboat airborne over a crest under JUMP HUGE WAVES), 1600 wide.
+`trailer-poster.jpg` is the frame at 1.0 s (the App Store poster frame: the Jet Ski on the Pacific face under JUMP HUGE WAVES), 1600×738.
 `main.js` swaps the poster's play button for native controls on the first click and shows the
 end card (store badges, Watch again) when it finishes; with JS off it is a plain `<video>`.
 
@@ -225,7 +220,7 @@ The page layout (the 2026-10-26 redesign):
   shots, the seas board), left-aligned on one grid with `--gutter` margins. The one exception is
   the hero, which is the game's boot splash as it was before the redesign.
 - **Subpages** open with the same sky intro (`.page-hero`) but their own art: the four boats on
-  Boats, Nessie on Seas, the Rescue RIB on Garage, the skipper on Support and the legal pages, the logo on the press kit.
+  Boats, the Airboat on Seas, the Rescue RIB on Garage, the skipper on Support and the legal pages, the logo on the press kit.
   Section titles sit left with their sentence beside them (`.head`), videos carry their notes and
   chapters beside them (`.watch`), and the legal pages keep an "On this page" list beside the text
   (`.legal`; each numbered `<h2>` has an `id` of `s` plus its number).

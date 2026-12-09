@@ -6,7 +6,7 @@ Each app has its own website on this domain. The facts on those pages were check
 
 ## Wave Rider: Boat Stunt Racing
 
-A physics boat game for iPhone, iPad and Android where every wave is a ramp: jump, flip and land a boat on a sea that never stops moving. Two buttons (throttle and brake) steer the boat on the water and tip it in the air. Boats: Motor Dinghy (free), Speedboat, Jet Ski and Rescue RIB. Seas: Calm Lake, Nile, Loch Ness, Pacific and Caribbean, each with its own waves, one rule and local animals. Coins from runs and stunts unlock boats and seas and pay for upgrades (engine, hull, propeller, trim and fuel). Daily missions and a login streak. Plays offline with no account. Free with ads; optional coin packs and a one-time Remove Ads purchase.
+A physics boat game for iPhone, iPad and Android where every wave is a ramp: jump, flip and land a boat on a sea that never stops moving. Two buttons (throttle and brake) steer the boat on the water and tip it in the air. Boats: Motor Dinghy (free), Speedboat, Jet Ski, Rescue RIB and Airboat. Seas: Calm Lake, Nile, Loch Ness, Pacific, Caribbean and Bayou, each with its own waves and one rule. Coins from runs and stunts unlock boats and seas and pay for upgrades (engine, hull, propeller, trim and fuel). Pearls buy hats, hair dyes, outfits, hull paints and exhaust trails in the Style shop. Daily missions and a four-week login streak. Plays offline with no account, in 26 languages. Free with ads; optional coin packs, pearl packs and a one-time Remove Ads purchase.
 
 - [Wave Rider home](https://smartlifeutils.github.io/waverider/): trailer, screenshots, tricks, boats, seas and upgrades
 - [Boats](https://smartlifeutils.github.io/waverider/boats.html): each boat, where it does best and its stats
