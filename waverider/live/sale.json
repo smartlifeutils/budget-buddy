@@ -1,0 +1,11 @@
+{
+ "sales": [
+  {
+   "id": "holiday26",
+   "theme": "holiday",
+   "start": "2026-12-20T12:00:00Z",
+   "end": "2027-01-03T00:00:00Z",
+   "percent": 50
+  }
+ ]
+}
