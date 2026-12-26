@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<title>Asset export (opened by build-assets.mjs)</title>
+<script>addEventListener("error", (e) => fetch("/log", { method: "POST", body: "FAILED " + e.message + " line " + e.lineno }).then(() => fetch("/done", { method: "POST" })));</script>
+<script type="module">
+const ART = "/Assets/_Game/Art/";
+const U = 128;
+const CELL = 4;
+const cache = {};
+const post = (to, body) => fetch(to, { method: "POST", body });
+const log = (...a) => post("/log", a.join(" "));
+const art = (name) => cache[name] ??= new Promise((ok, no) => {
+  const i = new Image();
+  i.onload = () => ok(i);
+  i.onerror = () => no(new Error("missing " + name));
+  i.src = name.startsWith("/") ? name : ART + name + ".png";
+});
+const canvas = (w, h) => Object.assign(document.createElement("canvas"), { width: Math.round(w), height: Math.round(h) });
+const pen = (c) => { const g = c.getContext("2d", { willReadFrequently: true }); g.imageSmoothingQuality = "high"; return g; };
+async function save(name, c, quality = 0.82) {
+  const type = name.endsWith(".jpg") ? "image/jpeg" : name.endsWith(".png") ? "image/png" : "image/webp";
+  await post("/" + name, await new Promise((ok) => c.toBlob(ok, type, quality)));
+}
+function scaled(src, w, sx = 0, sy = 0, sw = src.width, sh = src.height) {
+  let from = src, cw = sw, ch = sh, x = sx, y = sy;
+  while (cw / 2 > w) {
+    const half = canvas(cw / 2, ch / 2);
+    pen(half).drawImage(from, x, y, cw, ch, 0, 0, half.width, half.height);
+    [from, x, y, cw, ch] = [half, 0, 0, half.width, half.height];
+  }
+  const c = canvas(w, (w * sh) / sw);
+  pen(c).drawImage(from, x, y, cw, ch, 0, 0, c.width, c.height);
+  return c;
+}
+function trimmed(src) {
+  const c = canvas(src.width, src.height), g = pen(c);
+  g.drawImage(src, 0, 0);
+  const d = g.getImageData(0, 0, c.width, c.height).data;
+  let l = c.width, t = c.height, r = 0, b = 0;
+  for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 16) {
+    l = Math.min(l, x); r = Math.max(r, x); t = Math.min(t, y); b = Math.max(b, y);
+  }
+  return scaled(c, r - l + 1, l, t, r - l + 1, b - t + 1);
+}
+
+// One portrait backdrop made wide: its own edges are mirrored outwards.
+function wide(src, left, right, top, bottom) {
+  const E = 5;
+  src = scaled(src, src.width - 2 * E, E, E, src.width - 2 * E, src.height - 2 * E);
+  const w = src.width, h = src.height, y = top * h, hh = (bottom - top) * h;
+  const c = canvas(w * (1 + left + right), hh), g = pen(c), L = Math.round(left * w), R = Math.round(right * w);
+  g.drawImage(src, 0, y, w, hh, L, 0, w, hh);
+  g.save(); g.translate(L, 0); g.scale(-1, 1); g.drawImage(src, 0, y, L, hh, 0, 0, L, hh); g.restore();
+  g.save(); g.translate(L + 2 * w, 0); g.scale(-1, 1); g.drawImage(src, w - R, y, R, hh, w - R, 0, R, hh); g.restore();
+  return c;
+}
+
+// Drops logs one by one into a space, each where it leaves the least air and rests on both sides of its middle.
+async function pack(names, wu, hu, { heap = false } = {}) {
+  const cols = Math.round(wu * U / CELL), top = new Float32Array(cols), placed = [];
+  for (let n = 0; n < names.length; n++) {
+    const img = await art("Logs/Log_" + names[n]);
+    const round = /Round|Oval/.test(names[n]);
+    const angles = /Quarter/.test(names[n]) ? [0, 90, 180, 270] : /Half/.test(names[n]) ? [0, 180] : [0];
+    let best = null;
+    for (const a of angles) {
+      const rad = a * Math.PI / 180, s = Math.ceil(Math.hypot(img.width, img.height)), c = canvas(s, s), g = pen(c);
+      g.translate(s / 2, s / 2); g.rotate(rad); g.drawImage(img, -img.width / 2, -img.height / 2);
+      const d = g.getImageData(0, 0, s, s).data, lo = [], hi = [];
+      let mx = 0, m = 0;
+      for (let cx = 0; cx < Math.floor(s / CELL); cx++) {
+        let low = -1, high = -1;
+        for (let y = 0; y < s; y++) if (d[(y * s + cx * CELL + CELL / 2) * 4 + 3] > 200) { if (high < 0) high = y; low = y; }
+        if (low >= 0) { lo[cx] = s - 1 - low; hi[cx] = s - high; mx += cx * (low - high); m += low - high; }
+      }
+      const from = lo.findIndex((v) => v !== undefined), to = lo.length - 1, mid = mx / m;
+      for (let x = 0; x + (to - from) < cols; x++) {
+        let base = -1e9;
+        for (let k = from; k <= to; k++) base = Math.max(base, top[x + k - from] - lo[k]);
+        const foot = base + Math.min(...lo.slice(from));
+        let air = 0, left = false, right = false, peak = 0;
+        for (let k = from; k <= to; k++) {
+          const gap = base + lo[k] - top[x + k - from];
+          air += gap; peak = Math.max(peak, base + hi[k]);
+          if (gap < 7) { if (k <= mid + 0.5) left = true; if (k >= mid - 0.5) right = true; }
+        }
+        if (peak > hu * U) continue;
+        const centre = (x + (to - from) / 2) / cols * 2 - 1;
+        if (heap && peak / U > hu * (1.12 - Math.abs(centre) * 0.95)) continue;
+        if (!left || !right) continue;
+        const score = air * CELL / (heap ? 900 : 500) + foot / (heap ? 14 : 20) + peak / (heap ? 60 : 9) + (heap ? Math.abs(centre) * 3 : 0) + (heap && a % 180 && !round ? 6 : 0) + (a === 180 && foot < 12 ? 9 : 0);
+        if (!best || score < best.score) best = { score, x, base, a, from, to, lo, hi, s };
+      }
+    }
+    if (!best) { log("  no room for", names[n]); continue; }
+    for (let k = best.from; k <= best.to; k++) top[best.x + k - best.from] = Math.max(top[best.x + k - best.from], best.base + best.hi[k]);
+    placed.push({ name: names[n], a: best.a, cx: (best.x - best.from) * CELL + best.s / 2, cy: best.base + best.s / 2, w: img.width, h: img.height });
+  }
+  return placed;
+}
+async function drawLogs(g, placed, x0, floor) {
+  for (const p of placed) {
+    const img = await art("Logs/Log_" + p.name);
+    g.save(); g.translate(x0 + p.cx, floor - p.cy); g.rotate(p.a * Math.PI / 180);
+    g.shadowColor = "rgba(20,8,2,.55)"; g.shadowBlur = 10; g.shadowOffsetY = 5;
+    g.drawImage(img, -p.w / 2, -p.h / 2); g.restore();
+  }
+}
+
+async function scenes() {
+  const forest = await art("Scene/backdrop"), lake = await art("Scene/lake_backdrop"), mountain = await art("Scene/mountain_backdrop");
+  const hero = wide(forest, 0, 0.35, 0.115, 0.7);
+  await save("scene/forest-wide.webp", scaled(hero, 1760), 0.74);
+  await save("scene/forest-tall.webp", scaled(forest, 900, 0, 0, 1296, 2050), 0.78);
+  await save("scene/lake-wide.webp", scaled(wide(lake, 0, 0, 0.17, 0.55), 1286), 0.8);
+  await save("scene/mountain-wide.webp", scaled(wide(mountain, 0, 0, 0.05, 0.53), 1286), 0.78);
+  await save("scene/forest-strip.webp", scaled(forest, 1290, 3, 640, 1290, 420), 0.76);
+  await save("scene/lake-strip.webp", scaled(lake, 1290, 3, 560, 1290, 420), 0.76);
+  await save("scene/mountain-strip.webp", scaled(mountain, 1290, 3, 420, 1290, 420), 0.76);
+  await save("scene/forest-home.webp", scaled(forest, 600, 0, 520, 1296, 1050), 0.8);
+  await save("scene/lake-home.webp", scaled(lake, 600, 0, 420, 1296, 1050), 0.8);
+  await save("scene/mountain-home.webp", scaled(mountain, 600, 0, 440, 1296, 1050), 0.8);
+  return hero;
+}
+
+const LOAD = ["Oak_Half_Big_0", "Oak_Half_Big_2", "Oak_Quarter_Big_0", "Birch_Round_Big_0", "Pine_Half_Big_0", "Pine_Quarter_Big_2", "Oak_Round_Standard_1", "Pine_Round_Standard_0", "Birch_Half_Standard_0",
+  "Pine_Half_Standard_1", "Birch_Quarter_Standard_0", "Pine_Slab_Standard_1", "Pine_Round_Kindling_1", "Oak_Quarter_Standard_0", "Birch_Round_Kindling_0"];
+async function trailer() {
+  const boards = await art("Scene/trailer_boards"), bed = await art("Scene/trailer_bed"), stake = await art("Scene/trailer_stake"), wheel = await art("Scene/trailer_wheel"),
+    bar = await art("Scene/trailer_bar"), body = await art("Scene/tractor_body"), back = await art("Scene/tractor_wheel_back"), front = await art("Scene/tractor_wheel_front");
+  const inside = 8 * U, tall = 5.1 * U, W = 2360, k = 1.32, ground = 1010, floor = ground - 210, bedX = 20, x0 = bedX + (1344 - inside) / 2;
+  const c = canvas(W, 1030), g = pen(c);
+  g.drawImage(boards, x0 - 10, floor - tall, inside + 20, tall);
+  await drawLogs(g, await pack(LOAD, 8, 5), x0, floor);
+  g.drawImage(stake, x0 - 54, floor - tall - 30, 56, tall + 80);
+  g.drawImage(stake, x0 + inside - 2, floor - tall - 30, 56, tall + 80);
+  g.drawImage(bar, bedX + 1250, floor + 28);
+  g.drawImage(bed, bedX, floor);
+  for (const x of [330, 1020]) g.drawImage(wheel, bedX + x - 98, ground - 196);
+  const tx = 1560, bw = body.width * k, bh = body.height * k, ty = ground - 90 - bh;
+  g.drawImage(body, tx, ty, bw, bh);
+  g.drawImage(back, tx + 190 - 162, ground - 246 * k, 246 * k, 246 * k);
+  g.drawImage(front, tx + 655 - 96, ground - 146 * k, 146 * k, 146 * k);
+  await save("art/trailer.webp", scaled(c, 1500), 0.84);
+}
+
+const HEAP = ["Oak_Round_Big_0", "Pine_Round_Big_1", "Birch_Round_Big_0", "Pine_Round_Standard_0", "Oak_Round_Standard_1", "Pine_ThickHalf_Big_0", "Oak_Half_Big_1", "Birch_Half_Standard_1",
+  "Birch_Round_Standard_1", "Pine_Round_Standard_2", "Oak_Half_Standard_0", "Pine_Round_Kindling_0", "Birch_Round_Kindling_0", "Oak_Round_Kindling_1"];
+async function heap() {
+  const wu = 14, hu = 6, placed = await pack(HEAP, wu, hu, { heap: true });
+  for (const p of placed) await save(`logs/${p.name.toLowerCase().replaceAll("_", "-")}.webp`, scaled(await art("Logs/Log_" + p.name), Math.round(p.w * 0.62)), 0.8);
+  log("HEAP", JSON.stringify({ w: wu * U, h: hu * U, logs: placed.map((p) => ({ n: p.name.toLowerCase().replaceAll("_", "-"), a: p.a, l: +((p.cx - p.w / 2) / (wu * U) * 100).toFixed(2), b: +((p.cy - p.h / 2) / (hu * U) * 100).toFixed(2), w: +(p.w / (wu * U) * 100).toFixed(2), iw: Math.round(p.w * 0.62), ih: Math.round(p.w * 0.62 * p.h / p.w) })) }));
+  return placed;
+}
+
+async function share(hero, placed) {
+  const c = canvas(1200, 630), g = pen(c), h = 1200 * hero.height / hero.width;
+  g.drawImage(hero, 0, -(h - 630) * 0.6, 1200, h);
+  const logo = await art("UI/logo"), lw = 560;
+  g.drawImage(logo, 1200 - lw - 40, 40, lw, lw * logo.height / logo.width);
+  g.save(); g.scale(0.36, 0.36); await drawLogs(g, placed, 60, 1700); g.restore();
+  await save("brand/og-image.jpg", c, 0.86);
+}
+
+async function rest() {
+  const icon = await art("/ArtSource/icon/stack/icon.png");
+  for (const s of [32, 48, 180, 192, 512]) await save(`brand/icon-${s}.png`, scaled(icon, s));
+  await save("brand/icon-96.webp", scaled(icon, 96), 0.88);
+  await save("brand/logo.webp", scaled(await art("UI/logo"), 760), 0.84);
+  await save("press/logo.png", scaled(await art("UI/logo"), 953));
+  await save("ui/beam.webp", scaled(await art("Scene/rack_beam"), 1032), 0.84);
+  const small = { gold: "button_gold", brown: "button_brown", panel: "panel_wood", paper: "card_paper", plate: "plate_dark" };
+  for (const [to, from] of Object.entries(small)) await save(`ui/${to}.webp`, scaled(await art("UI/" + from), (await art("UI/" + from)).width), 0.86);
+  for (const who of ["grandma", "dad", "lumberjack"]) await save(`people/${who}.webp`, scaled(await art(`UI/portrait_${who}_calm`), 560), 0.84);
+  for (const i of ["axe", "hook", "calendar", "infinity", "mug", "snow", "halfbuilt", "sloped"]) await save(`ui/${i}.webp`, scaled(trimmed(await art("UI/icon_" + i)), 160), 0.86);
+  for (const [w, r] of [["pine", "Pine"], ["birch", "Birch"], ["oak", "Oak"]]) await save(`logs/${w}.webp`, scaled(await art(`Logs/Log_${r}_Round_Big_0`), 360), 0.84);
+  const props = { cat: 170, bench: 300, feeder: 200, rocker: 270, ducks: 280, rowboat: 319, bear: 161, owlpost: 0, sledge: 300, goat: 0, dog: 300 };
+  for (const [p, w] of Object.entries(props)) {
+    if (w) { const t = trimmed(await art("Scene/up_" + p)); await save(`props/${p}.webp`, scaled(t, Math.min(w, t.width)), 0.84); }
+  }
+  const owl = canvas(158, 315), og = pen(owl); og.drawImage(await art("Scene/up_owl"), 0, 0); og.drawImage(await art("Scene/up_owl_head"), 0, 0);
+  await save("props/owl.webp", trimmed(owl), 0.84);
+  if (!(await fetch("/shots/1.png", { method: "HEAD" })).ok) return log("No screenshots given: the old ones stay.");
+  const shots = ["fit", "roll", "trailer", "snow", "home", "relax"];
+  for (let i = 0; i < shots.length; i++) {
+    const shot = await art(`/shots/${i + 1}.png`);
+    await save(`shots/${shots[i]}.webp`, scaled(shot, i ? 560 : 800), 0.76);
+    await save(`press/${shots[i]}.jpg`, scaled(shot, 1080), 0.88);
+  }
+}
+
+try {
+  const hero = await scenes();
+  await trailer();
+  const placed = await heap();
+  await share(hero, placed);
+  await rest();
+} catch (e) { await log("FAILED", e.stack); }
+await post("/done", "");
+</script>

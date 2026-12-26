@@ -4,11 +4,12 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://smartlifeutils.github.io/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/brand/og-image.jpg</image:loc></image:image>
     <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/og-image.jpg</image:loc></image:image>
     <image:image><image:loc>https://smartlifeutils.github.io/assets/budget-buddy-banner.jpg</image:loc></image:image>
     <image:image><image:loc>https://smartlifeutils.github.io/assets/budget-buddy-180.png</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/woodyoustack/assets/img/brand/og-image.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://smartlifeutils.github.io/inkbounce/</loc>
@@ -206,5 +207,38 @@
   <url>
     <loc>https://smartlifeutils.github.io/budgetbuddy/terms.html</loc>
     <lastmod>2026-11-02</lastmod>
+  </url>
+  <url>
+    <loc>https://smartlifeutils.github.io/woodyoustack/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://smartlifeutils.github.io/woodyoustack/assets/img/brand/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/woodyoustack/assets/img/shots/fit.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/woodyoustack/assets/img/shots/relax.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/woodyoustack/assets/img/shots/trailer.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/woodyoustack/assets/img/shots/snow.webp</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/woodyoustack/assets/img/shots/home.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://smartlifeutils.github.io/woodyoustack/support.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://smartlifeutils.github.io/woodyoustack/press.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://smartlifeutils.github.io/woodyoustack/assets/img/brand/icon-512.png</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/woodyoustack/assets/img/press/fit.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/woodyoustack/assets/img/press/roll.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/woodyoustack/assets/img/press/trailer.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/woodyoustack/assets/img/press/snow.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/woodyoustack/assets/img/press/home.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/woodyoustack/assets/img/press/relax.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://smartlifeutils.github.io/woodyoustack/privacy.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://smartlifeutils.github.io/woodyoustack/terms.html</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>

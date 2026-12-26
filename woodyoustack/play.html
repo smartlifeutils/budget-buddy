@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Wood You Stack</title>
+  <meta name="description" content="Wood You Stack is coming to the App Store and Google Play." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#3b2212" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Wood You Stack" />
+  <meta property="og:title" content="Wood You Stack" />
+  <meta property="og:description" content="Someone has tipped a load of firewood in front of the cabin, and it is not going to stack itself." />
+  <meta property="og:image" content="https://smartlifeutils.github.io/woodyoustack/assets/img/brand/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A pile of split logs in front of a log cabin, with the Wood You Stack logo" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://smartlifeutils.github.io/woodyoustack/play.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/img/brand/icon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="assets/img/brand/icon-48.png" sizes="48x48" type="image/png" />
+  <link rel="icon" href="assets/img/brand/icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/img/brand/icon-180.png" />
+
+  <script>
+    // Launch day: put the two store addresses here. While both are empty, this page says "coming soon".
+    var APP_STORE = "";
+    var PLAY_STORE = "";
+
+    (function (w) {
+      "use strict";
+      // /play?s=tiktok marks where a visitor came from. ?platform=ios|android|none forces a branch for testing.
+      var src = ((w.location.search.match(/[?&]s=([a-z0-9_-]{1,30})/i) || [])[1] || "").toLowerCase();
+      var forced = ((w.location.search.match(/[?&]platform=([a-z]+)/i) || [])[1] || "").toLowerCase();
+
+      function tag(url) {
+        if (!url || !src) return url;
+        var add = url === APP_STORE ? "ct=" + src + "&mt=8" : "referrer=" + encodeURIComponent("utm_source=" + src + "&utm_medium=social");
+        return url + (url.indexOf("?") > -1 ? "&" : "?") + add;
+      }
+      function storeFor(ua, touchPoints) {
+        if (/Silk|KFAPWI|Kindle/i.test(ua)) return "";
+        if (/Android/i.test(ua)) return PLAY_STORE;
+        if (/iPhone|iPad|iPod/i.test(ua)) return APP_STORE;
+        if (/Macintosh/.test(ua) && touchPoints > 1) return APP_STORE;
+        return "";
+      }
+
+      var target = forced ? (forced === "ios" ? APP_STORE : forced === "android" ? PLAY_STORE : "") : storeFor(w.navigator.userAgent, w.navigator.maxTouchPoints);
+      if (target) return w.location.replace(tag(target));
+
+      document.addEventListener("DOMContentLoaded", function () {
+        if (!APP_STORE && !PLAY_STORE) return;
+        document.getElementById("soon").hidden = true;
+        document.getElementById("out").hidden = false;
+        [["ios", APP_STORE], ["android", PLAY_STORE]].forEach(function (s) {
+          var link = document.getElementById(s[0]);
+          link.hidden = !s[1];
+          if (s[1]) link.href = tag(s[1]);
+        });
+      });
+    })(window);
+  </script>
+
+  <link rel="preload" href="assets/fonts/wys-display.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preload" href="assets/fonts/baloo2-600.woff" as="font" type="font/woff" crossorigin />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261226-1" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav__in">
+      <a class="brand" href="./"><img src="assets/img/brand/icon-96.webp" width="42" height="42" alt="" />Wood You Stack</a>
+      <nav aria-label="Main">
+        <ul class="nav__links">
+          <li class="nav__wide"><a href="./#game">How to play</a></li>
+          <li class="nav__wide"><a href="./#customers">Customers</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="solo">
+    <div class="sign">
+      <h1><img class="solo__logo" src="assets/img/brand/logo.webp" width="760" height="588" alt="Wood You Stack" /></h1>
+      <div id="soon" class="stack">
+        <p class="lead">Coming to the App Store and Google Play.</p>
+        <p>The wood is not going anywhere until then.</p>
+      </div>
+      <div id="out" class="stack" hidden>
+        <p class="lead">Wood You Stack is a game for phones and tablets. Open this link on yours, or pick your store.</p>
+        <p class="stores">
+          <a class="btn" id="ios" rel="noopener" hidden>App Store</a>
+          <a class="btn" id="android" rel="noopener" hidden>Google Play</a>
+        </p>
+      </div>
+      <p><a class="btn btn--brown" href="./">About the game</a></p>
+    </div>
+  </main>
+</body>
+</html>

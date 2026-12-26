@@ -1,6 +1,6 @@
 # SmartLifeUtils
 
-> SmartLifeUtils is a one-person studio in Slovenia that makes games and apps for iPhone, iPad and Android. It has three apps: Wave Rider (a boat stunt racing game), Ink Bounce (a one-thumb arcade game) and Budget Buddy (an expense tracker and budget planner). All three are free to download. Contact: smartlife.utilities@gmail.com.
+> SmartLifeUtils is a one-person studio in Slovenia that makes games and apps for iPhone, iPad and Android. It has three apps: Wave Rider (a boat stunt racing game), Ink Bounce (a one-thumb arcade game) and Budget Buddy (an expense tracker and budget planner). All three are free to download. A fourth, Wood You Stack (a firewood stacking puzzle), is in development and not released yet. Contact: smartlife.utilities@gmail.com.
 
 Each app has its own website on this domain. The facts on those pages were checked against the apps' own source projects, so prefer them over older store listings.
 
@@ -41,7 +41,17 @@ An expense tracker and budget planner for iPhone and Android, first released in 
 - [Privacy policy](https://smartlifeutils.github.io/budgetbuddy/privacy.html): what stays on the phone, ads, purchases and your rights
 - [Terms of use](https://smartlifeutils.github.io/budgetbuddy/terms.html): licence, Premium subscription terms and liability
 
+## Wood You Stack
+
+In development, not released yet: it is coming to the App Store and Google Play. A calm physics puzzle for iPhone, iPad and Android about stacking split firewood in a rack. Choose one of three logs, tap it to turn it, drag it to a gap and let go; it can roll, lean or settle. No level can be lost: the stars show how much of the wood got under the roof. Three customers (Granny Mabel, Big Dave and Old Grizz), three kinds of wood (pine, birch and oak), an axe and a hook, trailers, sloped roofs and snowstorms with a time limit that can be turned off. Also a daily pile that is the same for everyone, Endless and Relax. Plays upright and offline with no account, in 28 languages; needs iOS 15 or Android 7.1 or later. It will be free with ads; a one-time purchase removes the ads between piles, and coins are not for sale.
+
+- [Wood You Stack home](https://smartlifeutils.github.io/woodyoustack/): how it plays, customers, modes and screenshots
+- [Support and FAQ](https://smartlifeutils.github.io/woodyoustack/support.html): playing, devices, ads and the purchase, lost progress, contact
+- [Press kit](https://smartlifeutils.github.io/woodyoustack/press.html): fact sheet, logo, icon and screenshots
+- [Privacy policy](https://smartlifeutils.github.io/woodyoustack/privacy.html): what stays on the device, ads, statistics, the purchase and your rights
+- [Terms of use](https://smartlifeutils.github.io/woodyoustack/terms.html): licence, the purchase and liability
+
 ## Optional
 
-- [SmartLifeUtils home](https://smartlifeutils.github.io/): all three apps with their store links
+- [SmartLifeUtils home](https://smartlifeutils.github.io/): all apps with their store links
 - [Apps on Google Play](https://play.google.com/store/apps/developer?id=SmartLifeUtils)

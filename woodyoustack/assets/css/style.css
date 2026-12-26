@@ -1,0 +1,261 @@
+/* Wood You Stack website. The look is the game's: painted scenes, carved cream letters, gold frames with an orange-brown edge. */
+@font-face { font-family: "WYS Display"; src: url("../fonts/wys-display.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Baloo 2"; src: url("../fonts/baloo2-600.woff") format("woff"); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: "Baloo 2"; src: url("../fonts/baloo2-700.woff") format("woff"); font-weight: 700 800; font-display: swap; }
+
+:root {
+  --paper: #f7ebd0;
+  --card: #fdf6e4;
+  --line: #dcc294;
+  --ink: #3a2210;
+  --link: #8a3b08;
+  --cream: #fff0cc;
+  --wood: #3b2212;
+  --bark: #2a160a;
+  --gold: #eda92b;
+  --edge: #b5631a;
+  --fs-display: clamp(2rem, 1.35rem + 2.6vw, 3.4rem);
+  --fs-title: clamp(1.35rem, 1.2rem + 0.6vw, 1.7rem);
+  --fs-lead: clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem);
+  --gutter: clamp(18px, 4vw, 48px);
+  --gap: clamp(56px, 7vw, 104px);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 600 1.125rem/1.55 "Baloo 2", system-ui, sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+p, ul, dl, figure, blockquote { margin: 0; }
+h1, h2, h3 { margin: 0; font-family: "WYS Display", "Baloo 2", system-ui, sans-serif; font-weight: 400; line-height: 1.08; text-wrap: balance; }
+h2 { font-size: var(--fs-display); }
+h3 { font-size: var(--fs-title); }
+a { color: var(--link); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 4px solid #1c5f8c; outline-offset: 3px; border-radius: 6px; }
+.wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
+.stack > * + * { margin-top: 1em; }
+.lead { font-size: var(--fs-lead); line-height: 1.4; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 20; padding: 10px 16px; background: var(--cream); color: var(--ink); border-radius: 0 0 10px 10px; }
+.skip:focus { top: 0; }
+
+/* Letters carved out of light wood, as on the game's signs. Only on pictures and dark wood. */
+.carved { color: var(--cream); -webkit-text-stroke: 0.16em #4a2712; paint-order: stroke fill; stroke-linejoin: round; text-shadow: 0 0.07em 0 var(--bark), 0 0.1em 0 var(--bark); }
+
+/* Top bar */
+.nav { position: sticky; top: 0; z-index: 10; background: var(--wood); border-bottom: 5px solid var(--edge); color: var(--cream); }
+.nav__in { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 60px; max-width: 1240px; margin: 0 auto; padding: 6px var(--gutter); }
+.nav a { color: var(--cream); text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 10px; font: 400 1.25rem/1 "WYS Display", system-ui, sans-serif; white-space: nowrap; }
+.brand img { border-radius: 9px; }
+.nav__links { display: flex; gap: clamp(4px, 1.4vw, 18px); margin: 0; padding: 0; list-style: none; }
+.nav__links a { display: block; padding: 9px 8px; border-radius: 8px; }
+.nav__links a:hover, .nav__links a[aria-current] { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.nav :focus-visible, .foot :focus-visible { outline-color: var(--gold); }
+@media (max-width: 620px) { .nav__wide { display: none; } }
+
+/* The game's painted buttons and frames, stretched like in the game */
+.btn { display: inline-block; border: 0 solid transparent; border-width: 18px 30px 20px; border-image: url("../img/ui/gold.webp") 62 74 64 74 fill / 28px 34px 30px stretch; color: var(--ink); font: 400 1.25rem/1.1 "WYS Display", system-ui, sans-serif; text-decoration: none; text-align: center; background: none; }
+.btn:hover { filter: brightness(1.07); }
+.btn:active { transform: translateY(2px); }
+.btn--brown { border-image-source: url("../img/ui/brown.webp"); color: #fff7e3; }
+.sign { border: 0 solid transparent; border-width: 26px; border-image: url("../img/ui/panel.webp") 64 fill / 34px stretch; padding: clamp(8px, 1.2vw, 18px) clamp(6px, 1.2vw, 18px); color: #fff3d8; }
+.sign a:not(.btn) { color: #ffd483; }
+.framed { border: 0 solid transparent; border-width: 20px; border-image: url("../img/ui/panel.webp") 64 / 27px stretch; }
+
+/* Hero: the load of firewood in front of the cabin */
+.hero { position: relative; }
+.scene { position: relative; overflow: hidden; background: #4d5a2b; }
+.scene__pic img { width: 100%; height: 100%; object-fit: cover; }
+.hero .scene { aspect-ratio: 900 / 1330; }
+.hero .scene__pic, .hero .scene__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-position: 50% 0; }
+.hero__title { position: absolute; top: 3.5%; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.hero__title img { width: min(66%, 330px); }
+.hero__kind { font-size: clamp(1.15rem, 4.9vw, 1.7rem); }
+.heap { position: absolute; left: 50%; bottom: 5%; width: 88%; max-width: 620px; aspect-ratio: 1792 / 768; transform: translateX(-50%); }
+.heap img { position: absolute; max-width: none; cursor: grab; }
+.hero__sign { position: relative; margin: -34px 12px 0; }
+
+@media (min-width: 700px) {
+  .hero .scene { aspect-ratio: auto; height: clamp(520px, 62vw, 820px); }
+  .hero .scene__pic img { object-position: 30% 62%; }
+  .hero__title { left: 54%; right: 3%; top: 7%; }
+  .hero__title img { width: min(88%, 430px); }
+  .heap { left: 3%; width: 47%; bottom: 3.5%; transform: none; }
+  .hero__sign { max-width: 720px; margin: -46px auto 0; }
+}
+@media (min-width: 1100px) {
+  .hero .scene { height: clamp(720px, 58vw, 860px); }
+  .hero__title { left: auto; right: max(5vw, calc(50% - 640px)); width: 470px; top: 5%; gap: 10px; }
+  .hero__title img { width: 400px; }
+  .hero__sign { position: absolute; right: max(5vw, calc(50% - 640px)); bottom: 5%; width: 470px; margin: 0; }
+  .heap { left: max(3vw, calc(50% - 680px)); width: 44%; max-width: 660px; }
+}
+@media (min-width: 1800px) { .hero .scene__pic img { object-position: 30% 74%; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .heap img { animation: land 0.55s cubic-bezier(0.4, 0, 0.7, 1) backwards; animation-delay: calc(0.12s + var(--i) * 0.07s); }
+  .heap img.rock { animation: rock 0.7s ease-out; }
+  .heap img.jolt { animation: jolt 0.45s ease-out; }
+}
+@keyframes land { 0% { transform: translateY(-260%) rotate(calc(var(--a) - 40deg)); opacity: 0; } 20% { opacity: 1; } 72% { transform: translateY(0) rotate(var(--a)); } 84% { transform: translateY(-4%) rotate(calc(var(--a) + 2deg)); } 100% { transform: rotate(var(--a)); } }
+@keyframes rock { 0%, 100% { transform: rotate(var(--a)); } 22% { transform: translate(3%, -5%) rotate(calc(var(--a) + 13deg)); } 52% { transform: translate(-2%, 0) rotate(calc(var(--a) - 8deg)); } 78% { transform: rotate(calc(var(--a) + 3deg)); } }
+@keyframes jolt { 0%, 100% { transform: rotate(var(--a)); } 35% { transform: translateY(-3%) rotate(calc(var(--a) - 3deg)); } }
+
+/* Sections on paper */
+.sec { padding: var(--gap) 0; }
+.sec--first { padding-top: clamp(48px, 5vw, 80px); }
+.sec__head { max-width: 46rem; }
+.sec__head p { margin-top: 0.7em; }
+
+.how { display: grid; gap: 40px; }
+.how__shot { order: 2; max-width: 430px; margin: 0 auto; }
+.how__shot img, .shots img { border: 4px solid var(--edge); border-radius: clamp(14px, 2vw, 24px); }
+@media (min-width: 900px) { .how { grid-template-columns: minmax(0, 1fr) minmax(0, 430px); gap: clamp(40px, 6vw, 96px); align-items: center; } }
+.woods { display: grid; gap: 14px 22px; margin-top: 34px; padding: 0; list-style: none; }
+.woods li { display: flex; align-items: center; gap: 16px; }
+.woods img { flex: none; width: 76px; height: 76px; object-fit: contain; }
+.woods strong { display: block; font: 400 1.25rem/1.2 "WYS Display", system-ui, sans-serif; }
+@media (min-width: 560px) { .woods { grid-template-columns: repeat(6, 1fr); gap: 22px 14px; } .woods li { grid-column: span 2; gap: 12px; } .woods li:nth-child(n + 4) { grid-column: span 3; } }
+
+/* The trailer at the lake */
+.ride { position: relative; }
+.ride .scene { aspect-ratio: 1.02; }
+.ride .scene__pic, .ride .scene__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-position: 42% 100%; }
+.ride__cart { position: absolute; left: 2%; bottom: 3%; width: 94%; max-width: none; }
+.ride__sign { position: relative; margin: -30px 12px 0; }
+.ride h2 { position: absolute; top: 5%; left: 0; right: 0; padding: 0 var(--gutter); text-align: center; }
+@media (min-width: 900px) {
+  .ride .scene { aspect-ratio: auto; height: clamp(620px, 52vw, 780px); }
+  .ride .scene__pic img { object-position: 50% 100%; }
+  .ride h2 { left: auto; right: max(var(--gutter), calc(50% - 620px + var(--gutter))); top: 7%; width: 540px; padding: 0; text-align: left; }
+  .ride__sign { position: absolute; right: max(var(--gutter), calc(50% - 620px + var(--gutter))); top: calc(7% + 8.2rem); width: min(44%, 540px); margin: 0; }
+  .ride__cart { left: max(2vw, calc(50% - 680px)); bottom: 2.5%; width: min(62vw, 900px); }
+}
+@media (min-width: 900px) and (max-width: 1199px) { .ride__cart { width: 54vw; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .ride__cart { transform: translateX(-6%); }
+  .js .ride__cart.is-in { transform: none; animation: arrive 1.5s cubic-bezier(0.2, 0.6, 0.3, 1); }
+}
+@keyframes arrive { 0% { transform: translateX(-6%); } 40% { transform: translate(-3%, -0.8%) rotate(-0.5deg); } 62% { transform: translate(-1%, 0) rotate(0.4deg); } 100% { transform: none; } }
+
+/* Customers */
+.people { display: grid; gap: 34px; margin: 40px 0 0; padding: 0; list-style: none; }
+.person__pic { position: relative; }
+.person__home { width: 100%; }
+.person__pic .framed img { width: 100%; aspect-ratio: 600 / 480; object-fit: cover; }
+.person__face { position: absolute; left: 50%; bottom: 20px; width: 66%; transform: translateX(-50%); }
+.person h3 { margin-top: 14px; }
+.person blockquote { margin-top: 8px; font-size: var(--fs-lead); line-height: 1.35; }
+.person p { margin-top: 6px; }
+@media (min-width: 640px) and (max-width: 899px) { .person { display: grid; grid-template-columns: 300px 1fr; gap: 26px; align-items: center; } }
+@media (min-width: 900px) { .people { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
+
+/* Things on a shelf */
+.shelf { margin-top: 36px; }
+.shelf ul { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 0; padding: 0 3%; list-style: none; }
+.shelf li { flex: 0 1 auto; min-width: 0; }
+.shelf img { width: auto; max-height: clamp(84px, 13vw, 170px); }
+.shelf .low { max-height: clamp(48px, 7vw, 92px); }
+.shelf .shelf__beam { width: 100%; height: clamp(22px, 3.2vw, 42px); max-height: none; object-fit: fill; margin-top: -3px; }
+@media (max-width: 760px) { .shelf .extra { display: none; } }
+
+/* Modes and screenshots */
+.modes { display: grid; gap: 24px 36px; margin: 32px 0 44px; }
+.modes__row { display: grid; grid-template-columns: 62px 1fr; gap: 0 18px; align-content: center; }
+.modes__row img { grid-row: span 2; width: 62px; height: 62px; object-fit: contain; }
+.modes dt { align-self: end; font: 400 1.35rem/1.15 "WYS Display", system-ui, sans-serif; }
+.modes dd { margin: 0; line-height: 1.35; }
+@media (min-width: 820px) { .modes { grid-template-columns: repeat(3, 1fr); } }
+.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 2vw, 26px); margin: 0; padding: 0; list-style: none; }
+.shots img { width: 100%; }
+.shots figcaption { margin-top: 8px; text-align: center; line-height: 1.3; }
+@media (max-width: 700px) { .shots { grid-template-columns: repeat(4, min(72%, 290px)); overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter) 10px; } .shots li { scroll-snap-align: center; } }
+
+.money { display: grid; gap: 14px 64px; }
+.sec--money { padding-top: 0; }
+@media (min-width: 900px) { .money { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+
+/* Last picture */
+.end { position: relative; }
+.end .scene { height: clamp(460px, 48vw, 640px); }
+.end .scene__pic, .end .scene__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-position: 50% 58%; }
+.end__in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 18px; padding: clamp(36px, 5vw, 64px) var(--gutter); text-align: center; }
+.end__in h2 { max-width: 13em; }
+@media (min-width: 1100px) { .end__in h2 { max-width: none; } }
+.end__in p { font: 400 clamp(1.15rem, 1rem + 0.8vw, 1.5rem)/1.25 "WYS Display", system-ui, sans-serif; }
+
+/* Footer */
+.foot { background: var(--wood); border-top: 5px solid var(--edge); color: var(--cream); padding: 30px 0 36px; }
+.foot__in { display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: center; }
+.foot a { color: var(--cream); }
+.foot ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; }
+.foot li a { display: inline-block; padding: 6px 0; }
+
+/* Subpages */
+.strip { position: relative; }
+.strip .scene { height: clamp(210px, 24vw, 330px); }
+.strip .scene__pic, .strip .scene__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-position: 50% 45%; }
+.strip__in { position: absolute; left: 0; right: 0; bottom: clamp(16px, 2.4vw, 32px); }
+.strip h1 { font-size: clamp(2.3rem, 1.6rem + 3vw, 4rem); }
+.doc { padding-top: 40px; padding-bottom: var(--gap); }
+.doc h2 { font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.95rem); margin-top: 1.7em; }
+.doc h3 { margin-top: 1.5em; }
+.doc p, .doc ul { margin-top: 0.8em; }
+.doc ul { padding-left: 1.3em; }
+.doc li + li { margin-top: 0.4em; }
+.doc li::marker { color: var(--edge); }
+.short { margin-top: 26px; padding: 22px 26px 26px; background: var(--card); border: 3px solid var(--edge); border-radius: 18px; }
+.short h2 { margin-top: 0; }
+.legal { display: grid; gap: 30px; }
+.toc h2 { font-size: 1.35rem; margin: 0; }
+.toc ol { margin: 10px 0 0; padding: 0; list-style: none; }
+.toc li + li { margin-top: 0; }
+.toc a { display: block; padding: 5px 0; line-height: 1.35; }
+.legal__text { max-width: 44rem; }
+.legal__text > :first-child { margin-top: 0; }
+@media (min-width: 980px) { .legal { grid-template-columns: 250px minmax(0, 1fr); gap: 64px; } .toc { position: sticky; top: 92px; align-self: start; } }
+@media (max-width: 979px) { .toc ol { columns: 2; column-gap: 26px; } .toc li { break-inside: avoid; } }
+
+/* Support */
+.contact { display: grid; gap: 10px 40px; align-items: end; }
+.contact__face { width: min(230px, 60vw); margin: 0 auto; }
+.contact .short { margin-top: 0; margin-bottom: 30px; }
+.contact .short p { margin-top: 0.5em; }
+.mail { font: 400 clamp(1.15rem, 5vw, 1.75rem)/1.2 "WYS Display", system-ui, sans-serif; overflow-wrap: anywhere; }
+@media (min-width: 760px) { .contact { grid-template-columns: 260px 1fr; } .contact__face { width: 260px; } }
+@media (max-width: 759px) { .contact__face { margin-bottom: -10px; } }
+.faq { display: grid; gap: 0 64px; }
+.faq h2 { margin-bottom: 0.5em; }
+.faq details { border-bottom: 2px solid var(--line); }
+.faq summary { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; cursor: pointer; font-weight: 700; font-size: 1.2rem; line-height: 1.3; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; font: 400 1.6rem/1 "WYS Display", system-ui, sans-serif; color: var(--edge); }
+.faq details[open] summary::after { content: "–"; }
+.faq details > p { margin: 0 0 18px; max-width: 42rem; }
+@media (min-width: 980px) { .faq { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+/* Press */
+.facts { width: 100%; margin-top: 20px; border-collapse: collapse; }
+.facts th, .facts td { padding: 10px 0; border-bottom: 2px solid var(--line); text-align: left; vertical-align: top; }
+.facts th { width: 11.5rem; padding-right: 20px; font-weight: 700; }
+@media (max-width: 560px) { .facts th { width: 7.5rem; padding-right: 12px; } }
+.files { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 22px; margin-top: 22px; padding: 0 !important; list-style: none; }
+.files li { margin: 0 !important; }
+.files a { display: block; }
+.files img { height: 230px; width: 100%; object-fit: contain; margin-bottom: 8px; }
+
+/* Play and 404 */
+.solo { position: relative; min-height: calc(100vh - 65px); min-height: calc(100svh - 65px); display: grid; place-items: center; padding: 36px 14px; background: #4d5a2b url("../img/scene/forest-wide.webp") 38% 60% / cover; }
+.solo .sign { width: 100%; max-width: 560px; text-align: center; }
+@media (min-width: 1000px) { .solo { justify-items: start; padding-left: 46%; } }
+.solo .sign > * + * { margin-top: 18px; }
+.solo__logo { width: min(76%, 320px); margin: 0 auto; }
+.solo__log { width: 130px; margin: 0 auto; }
+.solo h1 { font-size: clamp(1.8rem, 1.4rem + 2vw, 2.5rem); }
+.stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+[hidden] { display: none !important; }
+
+p, dd, li { text-wrap: pretty; }
+.doc a { overflow-wrap: anywhere; }
