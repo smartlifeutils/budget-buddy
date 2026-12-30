@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Bouncil</title>
+  <meta name="description" content="Download Bouncil, free on the App Store and Google Play." />
+  <meta name="theme-color" content="#fffbf0" />
+  <!-- A redirector, not a destination: keep it out of the index and point search
+       engines at the real page. -->
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://smartlifeutils.github.io/bouncil/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Bouncil: draw a line, bounce up the tower" />
+  <meta property="og:description" content="Draw a line under the ball, bounce up the tower and stay ahead of the ink. Free on iPhone and Android." />
+  <meta property="og:image" content="https://smartlifeutils.github.io/bouncil/assets/images/og-image.jpg" />
+  <meta property="og:url" content="https://smartlifeutils.github.io/bouncil/play" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/images/icon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/images/icon-180.png" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261230-1" />
+
+  <!-- Runs in <head>, before the body paints, so a phone jumps straight to its
+       store instead of flashing this page first. Everything below still renders
+       for desktop, for anything we can't identify, and with JS off. -->
+  <script>
+    (function (w) {
+      "use strict";
+
+      // No country code: Apple redirects to the visitor's own storefront. A
+      // /us/ link sends everyone through the US store first.
+      var APP_STORE = "https://apps.apple.com/app/id6792821983";
+      var PLAY_STORE = "https://play.google.com/store/apps/details?id=com.smartlife.inkbounce";
+
+      /* Which store a visitor belongs in, or null when we can't tell — exposed
+         so it can be exercised with fabricated user agents instead of by
+         actually following the redirect. */
+      function storeFor(ua, touchPoints) {
+        ua = ua || "";
+        // Fire tablets report Android but have no Play Store on them.
+        if (/Silk|KFAPWI|Kindle/i.test(ua)) return null;
+        if (/Android/i.test(ua)) return PLAY_STORE;
+        if (/iPhone|iPad|iPod/i.test(ua)) return APP_STORE;
+        // iPadOS 13+ claims to be a Mac; a real Mac reports no touch points.
+        if (/Macintosh/.test(ua) && touchPoints > 1) return APP_STORE;
+        return null;
+      }
+      w.__storeFor = storeFor;
+
+      // Optional source tag, e.g. /play?s=tiktok. Shows up as the campaign in
+      // App Store Connect (ct) and as the referrer in Play Console.
+      var src = ((w.location.search.match(/[?&]s=([a-z0-9_-]{1,30})/i) || [])[1] || "").toLowerCase();
+      function tag(url) {
+        if (!src) return url;
+        if (url === APP_STORE) return APP_STORE + "?pt=128500296&ct=" + src + "&mt=8";
+        return PLAY_STORE + "&referrer=" + encodeURIComponent("utm_source=" + src + "&utm_medium=social");
+      }
+      // Desktop and Kindle visitors see the badges: tag those links too.
+      document.addEventListener("DOMContentLoaded", function () {
+        if (!src) return;
+        var links = document.querySelectorAll('a[href*="apps.apple.com"], a[href*="play.google.com/store"]');
+        for (var i = 0; i < links.length; i++) {
+          var h = links[i].getAttribute("href");
+          links[i].setAttribute("href", tag(h.indexOf("apple.com") > -1 ? APP_STORE : PLAY_STORE));
+        }
+      });
+
+      var target;
+      // ?platform=ios|android|none forces a branch, so the link can be checked
+      // from a desktop without spoofing a user agent.
+      var forced = (w.location.search.match(/[?&]platform=([a-z]+)/i) || [])[1];
+      if (forced) {
+        forced = forced.toLowerCase();
+        target = forced === "ios" ? APP_STORE : forced === "android" ? PLAY_STORE : null;
+      } else {
+        target = storeFor(w.navigator.userAgent, w.navigator.maxTouchPoints);
+      }
+
+      if (!target) return;
+      // replace(), not assign(): Back should return wherever they came from,
+      // not to this page, which would just bounce them to the store again.
+      w.location.replace(tag(target));
+    })(window);
+  </script>
+</head>
+<body>
+  <main class="page wrap" id="main">
+    <div class="page__top">
+      <div>
+        <img src="assets/images/icon-180.png" width="120" height="120" alt="" style="width:120px;border-radius:27px" />
+        <h1>Get Bouncil</h1>
+        <p class="lead">Open this page on your phone and it goes straight to the right store, or pick one here.</p>
+        <div class="badges">
+        <a href="https://apps.apple.com/app/id6792821983" aria-label="Download Bouncil on the App Store"><img src="assets/images/badge-appstore.png" width="176" height="52" alt="Download on the App Store" /></a>
+        <a href="https://play.google.com/store/apps/details?id=com.smartlife.inkbounce" aria-label="Get Bouncil on Google Play"><img src="assets/images/badge-googleplay.png" width="176" height="52" alt="Get it on Google Play" /></a>
+      </div>
+        <p><a href="./">More about the game</a></p>
+      </div>
+      <img src="assets/images/string.jpg" width="1000" height="640" alt="A finger pulls a string with the pink ball sitting in it" />
+    </div>
+  </main>
+</body>
+</html>

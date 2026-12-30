@@ -3,7 +3,7 @@
 The marketing and support site for **Budget Buddy**, the expense tracker and budget planner for
 iPhone and Android (`com.smartlife.budgetbuddy`). Plain static HTML, CSS and JS, no build step at
 runtime, hosted on GitHub Pages inside the `smartlifeutils.github.io` repo next to `../waverider`
-and `../inkbounce`.
+and `../bouncil`.
 
 Every screenshot and most numbers come from the store captures of November 2026: the "Emily" test
 persona (USD, October 2026) from `test_driver/seed/demo_seed.dart`, captured into

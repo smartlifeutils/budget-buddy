@@ -4,92 +4,62 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://smartlifeutils.github.io/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://smartlifeutils.github.io/waverider/assets/img/brand/og-image.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/og-image.jpg</image:loc></image:image>
     <image:image><image:loc>https://smartlifeutils.github.io/assets/budget-buddy-banner.jpg</image:loc></image:image>
     <image:image><image:loc>https://smartlifeutils.github.io/assets/budget-buddy-180.png</image:loc></image:image>
     <image:image><image:loc>https://smartlifeutils.github.io/woodyoustack/assets/img/brand/og-image.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://smartlifeutils.github.io/inkbounce/</loc>
-    <lastmod>2026-10-27</lastmod>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/beats/loop-draw.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/beats/loop-portal.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/beats/loop-ink.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds-lg/world-1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds-lg/world-2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds-lg/world-3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds-lg/world-4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds-lg/world-5.jpg</image:loc></image:image>
+    <loc>https://smartlifeutils.github.io/bouncil/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/rooms/desk.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/rooms/craft.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/rooms/bed.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/rooms/bath.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/rooms/kitchen.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/balls-8.png</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/string.jpg</image:loc></image:image>
     <video:video>
-      <video:thumbnail_loc>https://smartlifeutils.github.io/inkbounce/assets/video/trailer-poster.jpg</video:thumbnail_loc>
-      <video:title>Ink Bounce gameplay trailer</video:title>
-      <video:description>29 seconds of Ink Bounce: drawing lines, gravity fields, the portal, bosses, endless mode, skins and Fever.</video:description>
-      <video:content_loc>https://smartlifeutils.github.io/inkbounce/assets/video/trailer.mp4</video:content_loc>
-      <video:duration>29</video:duration>
-      <video:publication_date>2026-08-31</video:publication_date>
+      <video:thumbnail_loc>https://smartlifeutils.github.io/bouncil/assets/video/trailer-poster.jpg</video:thumbnail_loc>
+      <video:title>Bouncil gameplay video</video:title>
+      <video:description>23 seconds of Bouncil: drawing lines, smashing glass, the oven boss, the balls, the rising ink and the towers.</video:description>
+      <video:content_loc>https://smartlifeutils.github.io/bouncil/assets/video/trailer.mp4</video:content_loc>
+      <video:duration>23</video:duration>
+      <video:publication_date>2026-12-30</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
   <url>
-    <loc>https://smartlifeutils.github.io/inkbounce/worlds</loc>
-    <lastmod>2026-10-27</lastmod>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds/world-1-ice-valley.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds/world-2-ancient-grove.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds/world-3-frost-shrine.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds/world-4-ashen-rift.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds/world-5-sun-temple.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds-lg/world-1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds-lg/world-2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds-lg/world-3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds-lg/world-4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds-lg/world-5.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/boss/stage-1.png</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/boss/stage-2.png</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/boss/stage-3.png</image:loc></image:image>
+    <loc>https://smartlifeutils.github.io/bouncil/support</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/string.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://smartlifeutils.github.io/inkbounce/endless</loc>
-    <lastmod>2026-10-27</lastmod>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/beats/loop-ink.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds-lg/world-5.jpg</image:loc></image:image>
+    <loc>https://smartlifeutils.github.io/bouncil/press</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/icon-512.png</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/press/start.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/press/rush.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/press/glass.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/press/snips.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/press/blot.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/press/oven.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/press/ink.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/press/saws.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/press/shop.jpg</image:loc></image:image>
+    <image:image><image:loc>https://smartlifeutils.github.io/bouncil/assets/images/press/map.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://smartlifeutils.github.io/inkbounce/gear</loc>
-    <lastmod>2026-10-27</lastmod>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/beats/skins.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds-lg/world-3.jpg</image:loc></image:image>
+    <loc>https://smartlifeutils.github.io/bouncil/privacy</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://smartlifeutils.github.io/inkbounce/press</loc>
-    <lastmod>2026-10-27</lastmod>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds-lg/world-3.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/beats/loop-draw.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/beats/loop-portal.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/beats/boss.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/beats/loop-ink.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/beats/fever.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/beats/skins.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds-lg/world-1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds-lg/world-2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds-lg/world-4.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds-lg/world-5.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://smartlifeutils.github.io/inkbounce/support</loc>
-    <lastmod>2026-10-27</lastmod>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds-lg/world-1.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/beats/loop-ink.jpg</image:loc></image:image>
-    <image:image><image:loc>https://smartlifeutils.github.io/inkbounce/assets/images/worlds-lg/world-5.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://smartlifeutils.github.io/inkbounce/privacy</loc>
-    <lastmod>2026-10-27</lastmod>
-  </url>
-  <url>
-    <loc>https://smartlifeutils.github.io/inkbounce/terms</loc>
-    <lastmod>2026-10-27</lastmod>
+    <loc>https://smartlifeutils.github.io/bouncil/terms</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://smartlifeutils.github.io/budgetbuddy/</loc>

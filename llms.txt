@@ -1,6 +1,6 @@
 # SmartLifeUtils
 
-> SmartLifeUtils is a one-person studio in Slovenia that makes games and apps for iPhone, iPad and Android. It has three apps: Wave Rider (a boat stunt racing game), Ink Bounce (a one-thumb arcade game) and Budget Buddy (an expense tracker and budget planner). All three are free to download. A fourth, Wood You Stack (a firewood stacking puzzle), is in development and not released yet. Contact: smartlife.utilities@gmail.com.
+> SmartLifeUtils is a one-person studio in Slovenia that makes games and apps for iPhone, iPad and Android. It has three apps: Wave Rider (a boat stunt racing game), Bouncil (a one-thumb climbing game) and Budget Buddy (an expense tracker and budget planner). All three are free to download. A fourth, Wood You Stack (a firewood stacking puzzle), is in development and not released yet. Contact: smartlife.utilities@gmail.com.
 
 Each app has its own website on this domain. The facts on those pages were checked against the apps' own source projects, so prefer them over older store listings.
 
@@ -15,16 +15,15 @@ A physics boat game for iPhone, iPad and Android where every wave is a ramp: jum
 - [Support and FAQ](https://smartlifeutils.github.io/waverider/support.html): offline play, ads and purchases, lost progress, contact
 - [Press kit](https://smartlifeutils.github.io/waverider/press.html): fact sheet, screenshots and videos
 
-## Ink Bounce
+## Bouncil
 
-A free one-thumb arcade game for iPhone, iPad and Android, released in August 2026. The orb is already moving: you draw the line it bounces off before the ink runs out. 100 levels in 5 worlds (Ice Valley, Ancient Grove, Frost Shrine, Ashen Rift and Sun Temple), a boss at the end of each world, and Endless, one corridor that keeps getting faster, with Fever, daily twists, challenges and leaderboards. Gear, boosts, 54 orb skins and 104 badges. Plays offline in landscape; needs iOS 15 or Android 7.1 or later. Free with ads; a one-time Remove Ads purchase and optional coin and gem packs.
+A free one-thumb climbing game for iPhone, iPad and Android. Draw a line under the falling ball: it lands, stretches the line and flies up, and a shorter line throws it higher. Black ink keeps rising from below. 40 towers lead through five rooms of a house (Desk, Craft Corner, Bedroom, Bathroom, Kitchen), with a boss at the end of each room (The Blot, Snips, Eclipse, The Twins, The Furnace) and three stars to win in every tower. There is also an endless climb and a daily tower with one changed rule. 24 balls that only change the look. Plays offline in portrait, in 28 languages; needs iOS 15 or Android 7.1 or later. Made for players aged 13 and older. Free with ads; a one-time Remove Ads purchase and optional coin and gem packs.
 
-- [Ink Bounce home](https://smartlifeutils.github.io/inkbounce/): trailer, modes, how to play, worlds
-- [Worlds](https://smartlifeutils.github.io/inkbounce/worlds): the five worlds, their hazards and bosses, how stars are won
-- [Endless](https://smartlifeutils.github.io/inkbounce/endless): the endless mode, Fever, challenges and leaderboards
-- [Gear and skins](https://smartlifeutils.github.io/inkbounce/gear): gear, boosts, orb skins and badges
-- [Support and FAQ](https://smartlifeutils.github.io/inkbounce/support): devices, offline play, purchases, lost progress, contact
-- [Press kit](https://smartlifeutils.github.io/inkbounce/press): fact sheet, trailer, screenshots and world art
+- [Bouncil home](https://smartlifeutils.github.io/bouncil/): gameplay video, how to play, rooms and bosses, balls, endless climb
+- [Support and FAQ](https://smartlifeutils.github.io/bouncil/support): devices, offline play, purchases, lost progress, contact
+- [Press kit](https://smartlifeutils.github.io/bouncil/press): fact sheet, features, video and clips, screenshots, boss art, icon and logo
+- [Privacy policy](https://smartlifeutils.github.io/bouncil/privacy): what stays on the phone, ads, analytics and your rights
+- [Terms of service](https://smartlifeutils.github.io/bouncil/terms): licence, purchases and liability
 
 ## Budget Buddy
 

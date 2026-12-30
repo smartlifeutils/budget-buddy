@@ -10,15 +10,15 @@ Everything is plain static HTML, CSS and JS. Nothing is compiled, bundled or ins
 |---|---|---|
 | `index.html` | `/` | The SmartLifeUtils homepage: one entry per app, with its art, pitch and store links |
 | `waverider/` | `/waverider/` | Wave Rider: Boat Stunt Racing (game) |
-| `inkbounce/` | `/inkbounce/` | Ink Bounce (game) |
+| `bouncil/` | `/bouncil/` | Bouncil (game). The stores and the game link to this address. The old pages in `inkbounce/` stay until Bouncil 2.0.0 is released, because the live game links to them; then see `bouncil/README.md` |
 | `budgetbuddy/` | `/budgetbuddy/` | Budget Buddy (expense tracker) |
 | `woodyoustack/` | `/woodyoustack/` | Wood You Stack (puzzle game, not released yet: its README has the launch-day list) |
-| `sitemap.xml` | `/sitemap.xml` | Sitemap for the homepage, Ink Bounce, Budget Buddy and Wood You Stack |
+| `sitemap.xml` | `/sitemap.xml` | Sitemap for the homepage, Bouncil, Budget Buddy and Wood You Stack |
 | `waverider/sitemap.xml` | `/waverider/sitemap.xml` | Wave Rider's own sitemap, with image and video entries |
 | `robots.txt` | `/robots.txt` | Points crawlers at both sitemaps. Crawlers only read it at the root |
 | `llms.txt` | `/llms.txt` | A plain summary of the studio and all its apps, with links, for AI assistants and AI search. Keep its facts and links in step with the sites |
 | `404.html` | any missing URL | The page GitHub Pages serves for every unknown address. Inside `/<site>/` it forwards to that site's own `404.html` |
-| `*/press.html` | `/<site>/press.html` (Ink Bounce: `/inkbounce/press`) | Each app's press kit: fact sheet and screenshots, plus the trailer for the games. Linked only from each site's footer, not from the root homepage |
+| `*/press.html` | `/<site>/press.html` (Bouncil: `/bouncil/press`) | Each app's press kit: fact sheet and screenshots, plus the trailer for the games. Linked only from each site's footer, not from the root homepage |
 | `app-ads.txt`, `*/app-ads.txt` | | AdMob publisher files. **Never edit or move them** |
 | `tools/check-site.py` | | The pre-push check (see below) |
 
@@ -35,7 +35,7 @@ Do every step that applies before you commit.
    that site** in one find-and-replace, so a visitor never gets a new page with an old stylesheet.
    GitHub Pages lets browsers cache assets for 10 minutes.
 2. **Update the sitemap.**
-   - Homepage, `inkbounce/`, `budgetbuddy/` and `woodyoustack/` pages go in the root `sitemap.xml`. Wave Rider
+   - Homepage, `bouncil/`, `budgetbuddy/` and `woodyoustack/` pages go in the root `sitemap.xml`. Wave Rider
      pages go in `waverider/sitemap.xml`.
    - Changed a page's content? Set its `<lastmod>` to today.
    - Added a page? Add a `<url>`. Removed one? Remove it.
@@ -45,7 +45,7 @@ Do every step that applies before you commit.
    a canonical URL, `og:title`, `og:description`, `og:url` and `og:image`. Use each site's canonical
    style:
    - Wave Rider, Budget Buddy and Wood You Stack: `.../waverider/boats.html`.
-   - Ink Bounce: clean, `.../inkbounce/worlds`.
+   - Bouncil: clean, `.../bouncil/support`.
    - Home pages always end in `/`, never `index.html`. Internal links to a home page use `./`.
 4. **Update the shared parts everywhere.** Nav, footer and head are copied into every page of a
    site (there is no template engine). Changing the nav means changing every page of that site.
@@ -87,7 +87,7 @@ To preview locally:
 python3 -m http.server 8010
 ```
 
-Then open <http://localhost:8010/waverider/> (or `/inkbounce/`, `/budgetbuddy/`, `/woodyoustack/`). Each site
+Then open <http://localhost:8010/waverider/> (or `/bouncil/`, `/budgetbuddy/`, `/woodyoustack/`). Each site
 has its own 404 page; GitHub Pages serves the root `404.html` for unknown addresses, and it forwards
 to the site's own page.
 
@@ -112,7 +112,7 @@ Every marketing page was at 0 FAIL when last shipped; keep it there. Legal pages
   | App | Source project | Look in |
   |---|---|---|
   | Wave Rider | `~/Projects/UnityProjects/WaveRider` | `Docs/` design docs; art via `waverider/tools/build-assets.py` |
-  | Ink Bounce | `~/Projects/UnityProjects/InkBounce` | `Assets/_Game/Resources/Campaign/Worlds/*/world.json`, `Assets/_Game/Scripts/` (Scoring, Progression, Skins), `Docs/` |
+  | Bouncil | `/Volumes/SSD/Projects/UnityProjects/InkBounce` | `Docs/Climb/`, `Assets/_Game/Climb/Resources/Climb/Loc/en.*.json` for the words in the game; art via `bouncil/tools/build-assets.mjs` |
   | Budget Buddy | `~/Projects/Flutter projects/monefy_v3` (the Dart package is still called monefy_v3) | `lib/`, `lib/subscription_manager.dart` for what Premium locks, `test_driver/seed/demo_seed.dart` (persona "Emily") and `images/store/2026-11/raw/` for the figures and screenshots the site shows |
   | Wood You Stack | `/Volumes/SSD/Projects/UnityProjects/WoodYouStack` | `Docs/Design/`, `Docs/Release/`, `Assets/_Game/Resources/Localization/en.json` for the words in the game; art via `woodyoustack/tools/build-assets.mjs` |
 
@@ -139,8 +139,8 @@ Every marketing page was at 0 FAIL when last shipped; keep it there. Legal pages
 
 ## Design rules
 
-Each site keeps its own look: Wave Rider is a loud flat poster, Ink Bounce a dark game site built
-on its pink ink stroke and world colours, Budget Buddy a light product site whose pictures are
+Each site keeps its own look: Wave Rider is a loud flat poster, Bouncil the game's own flat, bright
+rooms with the black ink at the bottom, Budget Buddy a light product site whose pictures are
 working pieces of the app, Wood You Stack painted wood, forest and lake from the game. Extend the look a site already has; don't restyle it toward the others.
 
 No decorative colour: no flat-colour tiles, bands, side rectangles or block letters used as
@@ -165,17 +165,17 @@ App Store Connect and Google Play point at these, so they must keep working at t
 | App | Privacy | Terms | Support |
 |---|---|---|---|
 | Wave Rider | `/waverider/privacy.html` | `/waverider/terms.html` | `/waverider/support.html` |
-| Ink Bounce | `/inkbounce/privacy` | `/inkbounce/terms` | `/inkbounce/support` |
+| Bouncil | `/bouncil/privacy` | `/bouncil/terms` | `/bouncil/support` |
 | Budget Buddy | `/budgetbuddy/privacy.html` | `/budgetbuddy/terms.html` | `/budgetbuddy/` and `/budgetbuddy/support.html` |
 | Wood You Stack | `/woodyoustack/privacy.html` | `/woodyoustack/terms.html` | `/woodyoustack/support.html` |
 
-Each app has a share link that sends a phone straight to its own store: `/waverider/play`, `/inkbounce/play` and `/budgetbuddy/download` (Budget Buddy's old `/budgetbuddy/play` forwards to it). Wood You Stack has `/woodyoustack/play`, which says "coming soon" until its two store addresses are filled in. Don't rename them.
+Each app has a share link that sends a phone straight to its own store: `/waverider/play`, `/bouncil/play` and `/budgetbuddy/download` (Budget Buddy's old `/budgetbuddy/play` forwards to it). Wood You Stack has `/woodyoustack/play`, which says "coming soon" until its two store addresses are filled in. Don't rename them.
 
 ## Commits
 
 Message style: `<Site> site: <what changed, in plain words>`. Examples:
 - `Wave Rider site: a Seas page, and boat fits that match the game`
-- `Ink Bounce site: a home page and Worlds, Endless and Gear pages`
+- `Bouncil site: a complete press kit`
 
 Use `SmartLifeUtils homepage: …` for the root page. Don't commit `.taste-skill/` (ignored) or
 `.DS_Store`. The root `.claude/launch.json` (the local preview server) is shared and belongs in git.

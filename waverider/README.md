@@ -2,7 +2,7 @@
 
 The marketing and support site for **Wave Rider: Boat Stunt Racing**, a physics boat game for iOS
 and Android. Plain static HTML, CSS and JS: no build step at runtime, no dependencies, hosted on
-GitHub Pages inside the `smartlifeutils.github.io` repo, next to `../inkbounce`.
+GitHub Pages inside the `smartlifeutils.github.io` repo, next to `../bouncil`.
 
 It is built to look like the game, not like a web template. Everything on it is the game's own
 art, exported from the Unity repo by one script, and every number on it is read from the game's

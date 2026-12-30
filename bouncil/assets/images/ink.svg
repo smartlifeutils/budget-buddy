@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 220" width="1920" height="220"><defs><clipPath id="eye"><ellipse rx="13.4" ry="15.2"/></clipPath></defs><path d="M0,150C160,140 300,128 400,80C470,44 520,16 600,16C680,16 730,44 800,84C920,150 1240,172 1920,132V220H0Z" fill="#17131F"/><path d="M462,84Q492,62 520,52M690,58Q716,70 742,86M1180,176Q1240,178 1300,176" fill="none" stroke="#4B4160" stroke-width="8" stroke-linecap="round"/><g transform="translate(604 104) scale(2.9)">
+<g id="ink-eyes">
+<g transform="translate(-13.6 0)">
+  <ellipse rx="13.4" ry="15.2" fill="#FFFFFF"/>
+  <g clip-path="url(#eye)">
+    <circle cx="3" cy="-2" r="6.9" fill="#17131F"/><circle cx="0.7" cy="-4.5" r="2.1" fill="#FFFFFF"/>
+    <g transform="translate(0 -3) rotate(17)"><rect x="-40" y="-40" width="80" height="40" fill="#3A3150"/><rect x="-40" y="-1.7" width="80" height="3.4" fill="#17131F"/></g>
+  </g>
+  <ellipse rx="13.4" ry="15.2" fill="none" stroke="#17131F" stroke-width="3.4"/>
+</g>
+<g transform="translate(13.6 0)">
+  <ellipse rx="13.4" ry="15.2" fill="#FFFFFF"/>
+  <g clip-path="url(#eye)">
+    <circle cx="3" cy="-2" r="6.9" fill="#17131F"/><circle cx="0.7" cy="-4.5" r="2.1" fill="#FFFFFF"/>
+    <g transform="translate(0 -3) rotate(-17)"><rect x="-40" y="-40" width="80" height="40" fill="#3A3150"/><rect x="-40" y="-1.7" width="80" height="3.4" fill="#17131F"/></g>
+  </g>
+  <ellipse rx="13.4" ry="15.2" fill="none" stroke="#17131F" stroke-width="3.4"/>
+</g>
+</g>
+</g></svg>
